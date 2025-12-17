@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* 80px header height offset for smooth anchor scrolling */
+}
+
+body {
+  background-color: #F5F5F5;
+  color: #2C3E50;
+}
+
+/* Custom scrollbar for industrial feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #001F3F;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8860B;
+  border-radius: 0px;
+}
+
+/* Loader Animations */
+@keyframes drop {
+  0% { transform: translateY(-20px) scale(0.9); opacity: 0; }
+  50% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(20px) scale(0.9); opacity: 0; }
+}
+
+.loader-drop {
+  animation: drop 2s infinite ease-in-out;
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.loader-ripple {
+  animation: ripple 2s infinite cubic-bezier(0, 0.2, 0.8, 1);
+}
